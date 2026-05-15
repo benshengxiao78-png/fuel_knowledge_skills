@@ -2,11 +2,6 @@
 
 Codex skills for maintaining the maritime alternative fuel knowledge corpus.
 
-Project corpus path:
-
-```text
-/Users/xiaobensheng/Desktop/research/新燃料语料库与AI
-```
 
 ## Skills
 
@@ -32,17 +27,6 @@ Use it when:
 - those rows should be copied into `excel/knowledge_main.xlsx` and `csv/knowledge_main.csv`
 - fields need to be matched safely by header name
 
-Default dry run:
-
-```bash
-python3 ~/.codex/skills/promote-fuel-knowledge/scripts/promote_verified.py --dry-run
-```
-
-Execute promotion:
-
-```bash
-python3 ~/.codex/skills/promote-fuel-knowledge/scripts/promote_verified.py
-```
 
 ## Review Status Convention
 
