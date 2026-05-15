@@ -1,38 +1,49 @@
 # Fuel Knowledge Skills
 
-Codex skills for maintaining the maritime alternative fuel knowledge corpus.
+Codex skills for maintaining a maritime alternative fuel knowledge corpus.
 
+This repository contains two workflow skills:
+
+- `update-fuel-knowledge`: generate and review candidate knowledge rows from Zotero items or PDFs.
+- `promote-fuel-knowledge`: move human-verified candidate rows into the main knowledge table.
 
 ## Skills
 
-### update-fuel-knowledge
+### `update-fuel-knowledge`
 
-Generate and review candidate knowledge rows from Zotero items or PDFs.
+Use this skill to update `knowledge_candidate.xlsx`.
 
-Use it when:
+It helps agents:
 
-- extracting structured candidate entries into `excel/knowledge_candidate.xlsx`
-- deciding how to fill `fuel_type`, `feedstock`, `pathway`, `source_*`, `confidence`, or candidate `status`
-- reviewing candidate rows before human confirmation
+- extract structured candidate entries from Zotero or PDF sources
+- fill `fuel_type`, `feedstock`, `pathway`, `source_*`, `confidence`, and candidate `status`
+- keep generated rows in the candidate table until human review
 
-Key rule: generated rows stay in the candidate table first. Agents must not directly write generated rows into `knowledge_main`.
+Generated rows should remain `draft` or `needs_check_*`. Agents should not mark rows as `verified`.
 
-### promote-fuel-knowledge
+### `promote-fuel-knowledge`
 
-Promote human-verified candidate rows into the main knowledge table.
+Use this skill to promote reviewed candidates into the main knowledge table.
 
-Use it when:
+It promotes only rows where:
 
-- candidate rows in `knowledge_candidate.xlsx` have `status=verified`
-- those rows should be copied into `excel/knowledge_main.xlsx` and `csv/knowledge_main.csv`
-- fields need to be matched safely by header name
+```text
+status=verified
+```
 
+The bundled script matches fields by header name, drops the candidate-only `status` field, updates the Excel and CSV main tables, and skips duplicate rows.
 
-## Review Status Convention
+Dry run from the skill directory:
 
-Candidate rows use `status=verified` for human-reviewed entries that can be promoted to the main table.
+```bash
+python3 scripts/promote_verified.py --dry-run
+```
 
-Generated rows should remain `draft` or `needs_check_*` until reviewed.
+Execute from the skill directory:
+
+```bash
+python3 scripts/promote_verified.py
+```
 
 ## Repository Layout
 
@@ -47,3 +58,11 @@ promote-fuel-knowledge/
   agents/openai.yaml
   scripts/promote_verified.py
 ```
+
+## Status Convention
+
+Candidate rows use these review states:
+
+- `draft`: extracted but not reviewed
+- `needs_check_*`: useful but requires targeted review
+- `verified`: human-reviewed and ready for promotion
