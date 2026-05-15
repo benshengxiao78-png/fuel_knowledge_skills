@@ -1,0 +1,6 @@
+interface:
+  display_name: "Update Fuel Knowledge"
+  short_description: "Maintain maritime fuel knowledge tables"
+  default_prompt: "Use $update-fuel-knowledge to update the maritime alternative fuel knowledge candidate table from Zotero or PDFs."
+policy:
+  allow_implicit_invocation: true

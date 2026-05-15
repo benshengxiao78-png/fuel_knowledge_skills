@@ -1,0 +1,4 @@
+interface:
+  display_name: "Promote Fuel Knowledge"
+  short_description: "Move verified fuel knowledge candidates into the main table."
+  default_prompt: "Promote verified rows from knowledge_candidate.xlsx into knowledge_main.xlsx, matching fields safely."
